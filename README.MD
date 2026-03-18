@@ -4,19 +4,12 @@
 
 
 STEP 1 — INSTALL DEPENDENCIES (one time only)
-─────────────────────────────────────────────
+
   pip install -r requirements.txt
 
 
 
 STEP 2 — RUN THE SCRIPT
-────────────────────────
-
-  Basic (uses "Flixbus" as your operator):
- 
-
-
-  With all options:
 
       python pricing_flag_automation.py                                       
         --input       your_150mb_file.csv     # your CSV file path         
@@ -34,7 +27,7 @@ STEP 2 — RUN THE SCRIPT
 
 
 STEP 3 — OUTPUTS
-─────────────────
+
   • pricing_flags_output.xlsx  — Excel with 2 sheets:
       Sheet1: Every Flixbus listing with FLAG, price diff, comparables used
       Sheet2: Logic explanation + automation plan (for submission)
@@ -44,7 +37,7 @@ STEP 3 — OUTPUTS
 
 
 STEP 4 — SCHEDULE AUTOMATICALLY (daily run)
-────────────────────────────────────────────
+
 
   Windows (Task Scheduler):
     Action → Start a program
@@ -59,7 +52,7 @@ STEP 4 — SCHEDULE AUTOMATICALLY (daily run)
 
 
 COLUMN REQUIREMENTS IN YOUR CSV
-─────────────────────────────────
+
   The script expects these columns (tab-separated or comma-separated):
   ┌──────────────────────────────┬──────────────────────────┐
   │ Column Name                  │ Example Value            │
@@ -89,19 +82,9 @@ COLUMN REQUIREMENTS IN YOUR CSV
   → Change to: sep=','
 
 
-ADJUSTING THE COLUMN NAMES
-────────────────────────────
-  If your CSV has different column names, update COL_MAP in the script:
-  COL_MAP = {
-      "route":    "Route Number",      # ← change to your column name
-      "doj":      "DOJ",
-      "wap":      "Weighted Average Price",
-      ... etc
-  }
-
 
 FLAG INTERPRETATION
-────────────────────
+
   🔴 HIGH  →  Our price > 20% above market median  →  Possible overpricing
   🟢 LOW   →  Our price > 20% below market median  →  Revenue opportunity
   ✅ OK    →  Within ±20% of market median          →  No action needed
@@ -109,7 +92,7 @@ FLAG INTERPRETATION
 
 
 PERFORMANCE
-────────────
+
   File size    | Rows      | Approx Time
   ─────────────┼───────────┼────────────
   10 MB        | ~50,000   | ~5 sec
@@ -117,4 +100,4 @@ PERFORMANCE
   150 MB       | ~800,000  | ~45 sec
   (On standard laptop, 8 GB RAM, Python 3.10)
 
-═══════════════════════════════════════════════════════════════
+
